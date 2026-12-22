@@ -1,0 +1,164 @@
+{
+  "$schema": "../../docs/product/skin-theme.v4.schema.json",
+  "schemaVersion": 4,
+  "extends": "builtin:porcelain",
+  "supportedAppearances": ["light", "dark"],
+  "palette": {
+    "paperCanvas": "#F4EFE4",
+    "paperSidebar": "#ECE5D5",
+    "paperCard": "#FFFDF7",
+    "paperNested": "#F6F1E5",
+    "inkBlack": "#161616",
+    "inkSub": "#3E3B36",
+    "inkMuted": "#524E47",
+    "ultramarine": "#194D9C",
+    "ultramarineDark": "#2563EB",
+    "blueprintCanvas": "#EDF2F7",
+    "blueprintSidebar": "#E2E9F2",
+    "blueprintCard": "#FAFBFD",
+    "cobaltCTA": "#16478E",
+    "bauhausYellow": "#F2C744",
+    "bauhausRed": "#C92A2A",
+    "darkCanvas": "#161616",
+    "darkSidebar": "#1E1D1B",
+    "darkCard": "#242422",
+    "darkNested": "#2D2C29",
+    "darkPaperInk": "#F6F2E9",
+    "darkSub": "#C7C1B5",
+    "amberWarn": "#B45309",
+    "amberWarnDark": "#FBBF24",
+    "critRed": "#B91C1C",
+    "critRedDark": "#F87171",
+    "okGreen": "#15803D",
+    "okGreenDark": "#34D399"
+  },
+  "light": {
+    "canvas": "$paperCanvas",
+    "sidebar": "$paperSidebar",
+    "sidebarMaterial": "solid",
+    "card": "$paperCard",
+    "elevatedCard": "$paperNested",
+    "textPrimary": "$inkBlack",
+    "textSecondary": "$inkSub",
+    "textMuted": "$inkMuted",
+    "accent": "$ultramarine",
+    "onAccentInk": "#FFFFFF",
+    "accentInk": "$ultramarine",
+    "warning": "$amberWarn",
+    "critical": "$critRed",
+    "success": "$okGreen",
+    "chartPrimary": "$ultramarine",
+    "chartSecondary": "$bauhausRed",
+    "chartPalette": ["$ultramarine", "$bauhausRed", "#B78103", "$inkBlack", "$okGreen"],
+    "subtleFill": "$inkBlack/5%",
+    "subtleBorder": "$inkBlack/14%",
+    "cardBorder": "$inkBlack/20%",
+    "windowWashOpacity": 0.98,
+    "shapeFamily": "crisp",
+    "cardBorderWidth": 0.75,
+    "cardShadowStyle": "soft",
+    "cardShadowColor": "$inkBlack",
+    "cardMaterial": "solid",
+    "cardOpacity": 1.0,
+    "buttonStyle": "flat",
+    "fontPersonality": "geometric",
+    "progressStyle": "striped",
+    "surfaceGrain": 0.015,
+    "backgroundVignette": 0.03,
+    "backgroundPattern": {
+      "kind": "bauhausGrid",
+      "color": "$inkBlack",
+      "scale": 32,
+      "opacity": 0.035
+    },
+    "roles": {
+      "sidebar": { "text": "$inkBlack", "secondary": "$inkSub", "icon": "$inkSub" },
+      "sidebarSelected": { "fill": "$bauhausYellow", "text": "$inkBlack", "icon": "$inkBlack", "indicator": "$ultramarine" },
+      "primaryButton": { "fill": "$ultramarine", "text": "#FFFFFF", "icon": "#FFFFFF" }
+    },
+    "artLayers": [
+      {
+        "slot": "canvasMargin",
+        "scenes": ["overview", "workspace"],
+        "image": "assets/bauhaus-v4-wide.png",
+        "compactImage": "assets/bauhaus-v4-compact.png",
+        "focusRect": [0.55, 0.35, 0.40, 0.55],
+        "minSize": [160, 96],
+        "opacity": 0.75,
+        "fallback": "toneOnly"
+      }
+    ],
+    "motion": {
+      "effect": "none",
+      "reactions": {
+        "onSuccessPulse": true,
+        "durationMs": 350,
+        "cooldownSeconds": 12
+      }
+    }
+  },
+  "dark": {
+    "canvas": "$darkCanvas",
+    "sidebar": "$darkSidebar",
+    "sidebarMaterial": "solid",
+    "card": "$darkCard",
+    "elevatedCard": "$darkNested",
+    "textPrimary": "$darkPaperInk",
+    "textSecondary": "$darkSub",
+    "accent": "$ultramarineDark",
+    "onAccentInk": "#FFFFFF",
+    "accentInk": "$bauhausYellow",
+    "warning": "$amberWarnDark",
+    "critical": "$critRedDark",
+    "success": "$okGreenDark",
+    "chartPrimary": "$ultramarineDark",
+    "chartSecondary": "$bauhausYellow",
+    "chartPalette": ["$ultramarineDark", "$bauhausYellow", "#F87171", "$darkPaperInk", "$okGreenDark"],
+    "subtleFill": "$darkPaperInk/6%",
+    "subtleBorder": "$darkPaperInk/16%",
+    "cardBorder": "$darkPaperInk/20%",
+    "windowWashOpacity": 1.0,
+    "shapeFamily": "crisp",
+    "cardBorderWidth": 0.75,
+    "cardShadowStyle": "soft",
+    "cardShadowColor": "#000000",
+    "cardMaterial": "solid",
+    "cardOpacity": 1.0,
+    "buttonStyle": "flat",
+    "fontPersonality": "geometric",
+    "progressStyle": "striped",
+    "surfaceGrain": 0.018,
+    "backgroundVignette": 0.06,
+    "backgroundPattern": {
+      "kind": "bauhausGrid",
+      "color": "$darkPaperInk",
+      "scale": 32,
+      "opacity": 0.035
+    },
+    "roles": {
+      "sidebar": { "text": "$darkPaperInk", "secondary": "$darkSub", "icon": "$darkSub" },
+      "sidebarSelected": { "fill": "$bauhausYellow", "text": "$inkBlack", "icon": "$inkBlack", "indicator": "$bauhausYellow" },
+      "primaryButton": { "fill": "$ultramarineDark", "text": "#FFFFFF", "icon": "#FFFFFF" }
+    },
+    "artLayers": [
+      {
+        "slot": "canvasMargin",
+        "scenes": ["overview", "workspace"],
+        "image": "assets/bauhaus-v4-wide.png",
+        "compactImage": "assets/bauhaus-v4-compact.png",
+        "focusRect": [0.55, 0.35, 0.40, 0.55],
+        "minSize": [160, 96],
+        "opacity": 0.62,
+        "fallback": "toneOnly"
+      }
+    ],
+    "motion": {
+      "effect": "none",
+      "reactions": {
+        "onSuccessPulse": true,
+        "durationMs": 350,
+        "cooldownSeconds": 12
+      }
+    }
+  }
+}

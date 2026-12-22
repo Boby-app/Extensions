@@ -1,0 +1,79 @@
+name: Extension PR Automated Review
+
+on:
+  pull_request:
+    paths:
+      - 'submissions/**'
+      - 'skins/**'
+      - 'scripts/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  audit-submissions:
+    runs-on: macos-15
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect Changed Submissions
+        id: changed
+        shell: bash
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          FILES=$(git diff --name-only "$BASE_SHA" HEAD -- 'submissions/*.json' || true)
+          if [ -z "$FILES" ]; then
+            SKIN_DIRS=$(git diff --name-only "$BASE_SHA" HEAD -- 'skins/' | cut -d/ -f2 | sort -u || true)
+            for s in $SKIN_DIRS; do
+              [ -f "submissions/${s}.json" ] && FILES="${FILES} submissions/${s}.json"
+            done
+          fi
+          FILES=$(echo "$FILES" | xargs -r echo)
+          echo "files=$FILES" >> "$GITHUB_OUTPUT"
+
+      - name: Run Gate 1–4 Automated Security & Protocol Audit
+        if: steps.changed.outputs.files != ''
+        id: audit
+        shell: bash
+        run: |
+          python3 scripts/validate_submission.py \
+            ${{ steps.changed.outputs.files }} \
+            --pr-author "${{ github.event.pull_request.user.login }}" \
+            --out-dir dist \
+            --report-json audit-report.json
+
+      - name: Post Structured Review Summary
+        if: always() && steps.changed.outputs.files != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = '### Agent Bob 官方插件市场自动审核报告\n\n';
+            if (fs.existsSync('audit-report.json')) {
+              const r = JSON.parse(fs.readFileSync('audit-report.json', 'utf8'));
+              if (r.passed && r.passed.length) {
+                body += '**通过项（Gate 1–4 全绿）**\n';
+                for (const p of r.passed) {
+                  const trackLabel = p.autoMergeEligible ? '轨道 A（纯皮肤零权限 · 可直接合并上架）' : `轨道 ${p.track.toUpperCase()}（需维护者确认权限后合并）`;
+                  body += `- \`${p.id}\` v${p.version} · ${(p.sizeBytes/1024).toFixed(1)} KiB · ${trackLabel} · 权限: ${p.permissions.length ? p.permissions.join(', ') : '无'}\n`;
+                }
+              }
+              if (r.failed && r.failed.length) {
+                body += '\n**阻断项（请修复后重新推送）**\n';
+                for (const f of r.failed) {
+                  body += `- \`${f.submission}\`: ${f.error}\n`;
+                }
+              }
+            } else {
+              body += '审核脚本执行异常，请查看 Actions 日志。';
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });

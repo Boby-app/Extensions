@@ -1,0 +1,16 @@
+{
+  "id": "com.techyoung.skin.christmas-noel",
+  "version": "4.0.0",
+  "track": "skin",
+  "trustTier": "official",
+  "owner": "zhangyong0010",
+  "sourceType": "inRepo",
+  "sourcePath": "skins/com.techyoung.skin.christmas-noel",
+  "sourceRepoURL": "https://github.com/Boby-app/Extensions",
+  "skinSwatch": [
+    "#103D31",
+    "#FAF4EA",
+    "#F2DBA0"
+  ],
+  "autoMergeEligible": true
+}

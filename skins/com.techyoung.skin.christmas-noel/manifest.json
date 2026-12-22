@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": 2,
+  "id": "com.techyoung.skin.christmas-noel",
+  "version": "4.0.0",
+  "minHostVersion": "0.2.7",
+  "icon": "sparkle",
+  "titleZH": "圣诞夜 Noel",
+  "titleEN": "Christmas Noel",
+  "shortTitleZH": "圣诞夜",
+  "shortTitleEN": "Noel",
+  "summaryZH": "Skin SDK V4 示范：深松绿实体侧栏、雪地暖白卡片、安全区远景松林与 12fps 轻雪",
+  "summaryEN": "Skin SDK V4 flagship: solid pine sidebar, warm snow cards, distant lantern pines & gentle 12fps snow",
+  "overviewZH": "采用 Skin SDK V4 重新设计的节日氛围主题：整块深松绿实体侧栏配雪白文字（11.1:1）与暖金选区（9.6:1），彻底解决半透发白与不可读问题；移除顶栏挂饰与 Bob 中心花环，仅在安全净空远景呈现静谧松林暖灯与 12fps 轻雪；内置「雪夜松林」与「暖炉圣诞夜」双预设，支持六语与浅/深色自动适配。",
+  "overviewEN": "Reimagined with Skin SDK V4: solid deep-pine sidebar with crisp cream ink (11.1:1) and warm gold selection pill (9.6:1), warm snow cards, zero topbar or Bob IP collision, distant pine-and-lantern safe-zone art, gentle 12fps snow, and holiday chime cue. Includes Snowy Pines and Fireside Noel presets.",
+  "changelogZH": "v4.0.0：全面升级至 Skin SDK V4——改用实体深松绿侧栏彻底修复白字隐身，退役顶栏松枝与中心花环，主按钮全曲线 WCAG 2.2 AA 达标（7.5:1），轻雪动效限 12fps 并严格裁切保护区。",
+  "changelogEN": "v4.0.0: Full Skin SDK V4 redesign — solid deep-pine sidebar fixes readability completely, retires topbar ornaments & Bob center wreath, guarantees WCAG 2.2 AA buttons (7.5:1), and caps snow at 12fps strictly outside protected zones.",
+  "author": "TechYoung",
+  "category": "theme",
+  "runtime": {
+    "kind": "themePack",
+    "entry": "theme.json",
+    "args": [],
+    "lifecycle": "onDemand"
+  },
+  "uiMode": "declarative",
+  "permissions": [],
+  "requires": [],
+  "commands": []
+}

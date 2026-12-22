@@ -1,0 +1,201 @@
+{
+  "$schema": "../../docs/product/skin-theme.v4.schema.json",
+  "schemaVersion": 4,
+  "extends": "builtin:porcelain",
+  "supportedAppearances": ["light", "dark"],
+  "palette": {
+    "snowCanvas": "#FAF4EA",
+    "snowCard": "#FFFCF6",
+    "snowNested": "#F4ECDF",
+    "pineSidebar": "#103D31",
+    "pineCTA": "#146044",
+    "pineCTATop": "#197251",
+    "pineCTABottom": "#104E37",
+    "pineDarkCanvas": "#0B1D17",
+    "pineDarkSidebar": "#0E261E",
+    "pineDarkCard": "#15332B",
+    "pineDarkNested": "#1B3F35",
+    "pineDarkCTA": "#126A48",
+    "pineDarkCTATop": "#157853",
+    "pineDarkCTABottom": "#0E563B",
+    "warmInk": "#1F2923",
+    "warmSub": "#445149",
+    "warmMuted": "#4D5B52",
+    "creamInk": "#FAF4EA",
+    "creamSub": "#D3E0D9",
+    "goldPill": "#F2DBA0",
+    "goldInkDark": "#12372C",
+    "firesideSidebar": "#3B2219",
+    "firesideCTA": "#8F1D2C",
+    "firesideCTATop": "#A62334",
+    "firesideCTABottom": "#781623",
+    "firesideDarkCanvas": "#1A1210",
+    "firesideDarkSidebar": "#261814",
+    "firesideDarkCard": "#2F1F1A",
+    "firesideDarkNested": "#3B2822",
+    "amberWarn": "#B45309",
+    "amberWarnDark": "#FBBF24",
+    "critRed": "#B91C1C",
+    "critRedDark": "#F87171",
+    "okGreen": "#15803D",
+    "okGreenDark": "#34D399"
+  },
+  "light": {
+    "canvas": "$snowCanvas",
+    "sidebar": "$pineSidebar",
+    "sidebarMaterial": "solid",
+    "card": "$snowCard",
+    "elevatedCard": "$snowNested",
+    "textPrimary": "$warmInk",
+    "textSecondary": "$warmSub",
+    "textMuted": "$warmMuted",
+    "accent": "$pineCTA",
+    "accentTop": "$pineCTATop",
+    "accentMid": "$pineCTA",
+    "accentBottom": "$pineCTABottom",
+    "onAccentInk": "#FFFFFF",
+    "accentInk": "$pineCTA",
+    "warning": "$amberWarn",
+    "critical": "$critRed",
+    "success": "$okGreen",
+    "chartPrimary": "$pineCTA",
+    "chartSecondary": "$firesideCTA",
+    "chartPalette": ["$pineCTA", "$firesideCTA", "#B47A14", "#2B5B4C", "#7C3F2C"],
+    "subtleFill": "$pineSidebar/6%",
+    "subtleBorder": "$pineSidebar/14%",
+    "cardBorder": "$pineSidebar/14%",
+    "windowWashOpacity": 0.96,
+    "shapeFamily": "standard",
+    "cardBorderWidth": 0.5,
+    "cardShadowStyle": "soft",
+    "cardShadowColor": "$pineSidebar",
+    "cardMaterial": "frost",
+    "cardOpacity": 0.94,
+    "buttonStyle": "glossy",
+    "fontPersonality": "editorialSerif",
+    "progressStyle": "gradient",
+    "surfaceGrain": 0.014,
+    "backgroundVignette": 0.05,
+    "backgroundRadialGlow": {
+      "color": "#F5C76B",
+      "x": 0.86,
+      "y": 0.84,
+      "radius": 0.48,
+      "opacity": 0.08
+    },
+    "backgroundPattern": {
+      "kind": "dots",
+      "color": "#B88A3E",
+      "scale": 34,
+      "opacity": 0.045
+    },
+    "roles": {
+      "sidebar": { "text": "$creamInk", "secondary": "$creamSub", "icon": "$creamSub" },
+      "sidebarSelected": { "fill": "$goldPill", "text": "$goldInkDark", "icon": "$goldInkDark", "indicator": "$goldPill" },
+      "primaryButton": { "fill": "$pineCTA", "text": "#FFFFFF", "icon": "#FFFFFF" }
+    },
+    "artLayers": [
+      {
+        "slot": "canvasMargin",
+        "scenes": ["overview", "workspace"],
+        "image": "assets/noel-v4-wide.png",
+        "compactImage": "assets/noel-v4-compact.png",
+        "focusRect": [0.58, 0.30, 0.36, 0.58],
+        "minSize": [160, 96],
+        "opacity": 0.78,
+        "fallback": "toneOnly"
+      }
+    ],
+    "motion": {
+      "effect": "snow",
+      "slot": "canvasMargin",
+      "color": "#FFFDF6",
+      "opacity": 0.10,
+      "reactions": {
+        "onSuccessPulse": true,
+        "durationMs": 450,
+        "cooldownSeconds": 12
+      }
+    }
+  },
+  "dark": {
+    "canvas": "$pineDarkCanvas",
+    "sidebar": "$pineDarkSidebar",
+    "sidebarMaterial": "solid",
+    "card": "$pineDarkCard",
+    "elevatedCard": "$pineDarkNested",
+    "textPrimary": "$creamInk",
+    "textSecondary": "$creamSub",
+    "accent": "$pineDarkCTA",
+    "accentTop": "$pineDarkCTATop",
+    "accentMid": "$pineDarkCTA",
+    "accentBottom": "$pineDarkCTABottom",
+    "onAccentInk": "#FFFFFF",
+    "accentInk": "$goldPill",
+    "warning": "$amberWarnDark",
+    "critical": "$critRedDark",
+    "success": "$okGreenDark",
+    "chartPrimary": "$okGreenDark",
+    "chartSecondary": "$goldPill",
+    "chartPalette": ["$okGreenDark", "$goldPill", "#F87171", "#60A5FA", "#F59E0B"],
+    "subtleFill": "$goldPill/8%",
+    "subtleBorder": "$goldPill/16%",
+    "cardBorder": "$goldPill/18%",
+    "windowWashOpacity": 0.98,
+    "shapeFamily": "standard",
+    "cardBorderWidth": 0.5,
+    "cardShadowStyle": "soft",
+    "cardShadowColor": "#000000",
+    "cardMaterial": "frost",
+    "cardOpacity": 0.92,
+    "buttonStyle": "glossy",
+    "fontPersonality": "editorialSerif",
+    "progressStyle": "gradient",
+    "surfaceGrain": 0.016,
+    "backgroundVignette": 0.08,
+    "backgroundRadialGlow": {
+      "color": "#F5C76B",
+      "x": 0.86,
+      "y": 0.84,
+      "radius": 0.52,
+      "opacity": 0.10
+    },
+    "backgroundPattern": {
+      "kind": "dots",
+      "color": "$goldPill",
+      "scale": 34,
+      "opacity": 0.04
+    },
+    "roles": {
+      "sidebar": { "text": "$creamInk", "secondary": "$creamSub", "icon": "$creamSub" },
+      "sidebarSelected": { "fill": "$goldPill", "text": "$goldInkDark", "icon": "$goldInkDark", "indicator": "$goldPill" },
+      "primaryButton": { "fill": "$pineDarkCTA", "text": "#FFFFFF", "icon": "#FFFFFF" }
+    },
+    "artLayers": [
+      {
+        "slot": "canvasMargin",
+        "scenes": ["overview", "workspace"],
+        "image": "assets/noel-v4-wide.png",
+        "compactImage": "assets/noel-v4-compact.png",
+        "focusRect": [0.58, 0.30, 0.36, 0.58],
+        "minSize": [160, 96],
+        "opacity": 0.72,
+        "fallback": "toneOnly"
+      }
+    ],
+    "motion": {
+      "effect": "snow",
+      "slot": "canvasMargin",
+      "color": "#FFFDF2",
+      "opacity": 0.12,
+      "reactions": {
+        "onSuccessPulse": true,
+        "durationMs": 450,
+        "cooldownSeconds": 12
+      }
+    }
+  },
+  "sounds": {
+    "success": "assets/sleigh-chime.wav"
+  }
+}

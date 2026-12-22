@@ -1,0 +1,78 @@
+name: Sign & Publish Extension Release
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'submissions/**'
+      - 'skins/**'
+  workflow_dispatch:
+    inputs:
+      submission:
+        description: 'Optional single submission JSON path (blank publishes all)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  sign-and-publish:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: macos-15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Install Python cryptography
+        run: python3 -m pip install --quiet cryptography
+
+      - name: Resolve Submissions to Publish
+        id: targets
+        shell: bash
+        run: |
+          if [ -n "${{ github.event.inputs.submission }}" ]; then
+            FILES="${{ github.event.inputs.submission }}"
+          else
+            FILES=$(git diff --name-only HEAD~1 HEAD -- 'submissions/*.json' || true)
+            if [ -z "$FILES" ]; then
+              SKIN_DIRS=$(git diff --name-only HEAD~1 HEAD -- 'skins/' | cut -d/ -f2 | sort -u || true)
+              for s in $SKIN_DIRS; do
+                [ -f "submissions/${s}.json" ] && FILES="${FILES} submissions/${s}.json"
+              done
+            fi
+          fi
+          FILES=$(echo "$FILES" | xargs -r echo)
+          echo "files=$FILES" >> "$GITHUB_OUTPUT"
+
+      - name: Validate & Pack Clean Artifacts
+        if: steps.targets.outputs.files != ''
+        run: |
+          python3 scripts/validate_submission.py \
+            ${{ steps.targets.outputs.files }} \
+            --out-dir dist \
+            --allow-same-version
+
+      - name: Ed25519 Sign, Upload GitHub Releases & Update registry.json
+        if: steps.targets.outputs.files != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOB_REGISTRY_ED25519_PRIVATE_KEY: ${{ secrets.BOB_REGISTRY_ED25519_PRIVATE_KEY }}
+        run: |
+          python3 scripts/sign_and_publish.py \
+            --dist-dir dist \
+            --submissions ${{ steps.targets.outputs.files }} \
+            --upload-releases
+
+      - name: Commit Updated registry.json
+        if: steps.targets.outputs.files != ''
+        run: |
+          git config user.name "Boby Marketplace Bot"
+          git config user.email "bot@boby-app.users.noreply.github.com"
+          if ! git diff --quiet registry.json; then
+            git add registry.json
+            git commit -m "chore(registry): publish signed extension update [skip ci]"
+            git push origin main
+          fi

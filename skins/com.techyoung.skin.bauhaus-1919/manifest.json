@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": 2,
+  "id": "com.techyoung.skin.bauhaus-1919",
+  "version": "4.0.0",
+  "minHostVersion": "0.2.7",
+  "icon": "palette",
+  "titleZH": "包豪斯 1919",
+  "titleEN": "Bauhaus 1919",
+  "shortTitleZH": "包豪斯",
+  "shortTitleEN": "Bauhaus",
+  "summaryZH": "Skin SDK V4 示范：德绍棉纸、群青功能键、单块暖黄选区与安全区几何构图",
+  "summaryEN": "Skin SDK V4 flagship: Dessau cotton paper, ultramarine CTA, Bauhaus yellow selection & safe-zone geometry",
+  "overviewZH": "采用 Skin SDK V4 重新设计的现代主义包豪斯主题：保留 Agent Bob 核心 Live 2D 形象与 128pt 净空不受干扰，使用 12pt 利落圆角家族、实体德绍纸色侧栏、高对比群青主按钮（8.1:1）与单块暖黄选区（11.2:1），仅在安全净空边缘呈现精绘红弧与蓝线构图；内置「德绍纸本」与「网格版画」双预设，支持六语与浅/深色自动适配。",
+  "overviewEN": "Reimagined with Skin SDK V4: crisp 12pt geometry, solid Dessau paper sidebar, high-contrast ultramarine CTA (8.1:1), single Bauhaus yellow selection pill (11.2:1), and refined safe-zone arc artwork with zero control or Bob IP overlap. Includes Dessau Paper and Grid Print presets for Light & Dark modes.",
+  "changelogZH": "v4.0.0：全面升级至 Skin SDK V4——退役全局硬黑框与按钮重影、退役中心舞台与顶条，启用 17 角色 WCAG 2.2 AA 配色、实体侧栏与安全区精绘几何构图。",
+  "changelogEN": "v4.0.0: Full Skin SDK V4 redesign — retires heavy global hardOffset frames, button text ghosting, center stage & top bar; adopts 17-role WCAG 2.2 AA contrast, solid sidebar, crisp shapeFamily & safe-zone Retina art.",
+  "author": "TechYoung",
+  "category": "theme",
+  "runtime": {
+    "kind": "themePack",
+    "entry": "theme.json",
+    "args": [],
+    "lifecycle": "onDemand"
+  },
+  "uiMode": "declarative",
+  "permissions": [],
+  "requires": [],
+  "commands": []
+}

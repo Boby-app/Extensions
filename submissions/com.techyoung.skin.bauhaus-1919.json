@@ -1,0 +1,16 @@
+{
+  "id": "com.techyoung.skin.bauhaus-1919",
+  "version": "4.0.0",
+  "track": "skin",
+  "trustTier": "official",
+  "owner": "zhangyong0010",
+  "sourceType": "inRepo",
+  "sourcePath": "skins/com.techyoung.skin.bauhaus-1919",
+  "sourceRepoURL": "https://github.com/Boby-app/Extensions",
+  "skinSwatch": [
+    "#ECE5D5",
+    "#F4EFE4",
+    "#194D9C"
+  ],
+  "autoMergeEligible": true
+}
